@@ -1,0 +1,62 @@
+name: desi_board_games
+description: "Desi Board Games: Chess, Ludo, Snakes & Ladders, Carrom, Business and Pachisi, offline, in five languages."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  audioplayers: ^6.8.1
+  flutter_riverpod: ^3.5.0
+  # The 3D trial. Kept at one exact version: it is before 1.0 and updates may
+  # break the app.
+  flutter_scene: 0.24.3
+  go_router: ^18.2.0
+  google_mobile_ads: ^9.3.0
+  in_app_purchase: ^3.3.2
+  shared_preferences: ^2.5.6
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sounds/
+    # Rendered from the 3D room; see tool/scene3d.
+    - assets/scene/
+    - assets/fonts/OFL-Baloo.txt
+  # Baloo 2 family: one friendly voice across all five scripts (OFL).
+  fonts:
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-500.ttf
+          weight: 500
+        - asset: assets/fonts/Baloo2-700.ttf
+          weight: 700
+    - family: BalooThambi2
+      fonts:
+        - asset: assets/fonts/BalooThambi2-500.ttf
+          weight: 500
+        - asset: assets/fonts/BalooThambi2-700.ttf
+          weight: 700
+    - family: BalooTammudu2
+      fonts:
+        - asset: assets/fonts/BalooTammudu2-500.ttf
+          weight: 500
+        - asset: assets/fonts/BalooTammudu2-700.ttf
+          weight: 700
+    - family: BalooTamma2
+      fonts:
+        - asset: assets/fonts/BalooTamma2-500.ttf
+          weight: 500
+        - asset: assets/fonts/BalooTamma2-700.ttf
+          weight: 700

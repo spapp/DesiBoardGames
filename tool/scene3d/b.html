@@ -1,0 +1,13 @@
+<meta charset="utf-8"><body style="margin:0"><style>@font-face{font-family:B2;src:url(b2.ttf)}</style><canvas id=c></canvas><script src=three.min.js></script><script src=room3d.js></script><script src=business3d.js></script><script>
+const w=new DBG3.World(c,()=>{});w.dead=1;const {T,V}=K,sc=w.sc,R=w.R;w.frame=()=>{};sc.fog=null;sc.background=null;w.bk.forEach(b=>b.visible=false);w.pg.visible=false;w.pet.visible=false;R.setClearColor(0,0);w.stages.forEach(s=>s.g.visible=false);w.fl.visible=false;R.toneMappingExposure=1.08;
+const cam=new T.PerspectiveCamera(20,1,1,220),W=2000,HH=2000;
+function snap(a,b){R.setPixelRatio(1);R.setSize(a,b,false);cam.aspect=a/b;cam.updateProjectionMatrix();R.render(sc,cam);return c.toDataURL('image/png')}
+function play(){cam.fov=12;const e=73*Math.PI/180,d=72;cam.position.set(0,Math.sin(e)*d,Math.cos(e)*d);cam.lookAt(0,.1,0);cam.updateMatrixWorld()}
+let bd;const G=new T.Group();sc.add(G);const catcher=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.38}));catcher.rotation.x=-Math.PI/2;catcher.receiveShadow=true;catcher.visible=false;sc.add(catcher);
+function board(){G.clear();bd.visible=true;play();const u=snap(W,HH);bd.visible=false;return u}
+const die=n=>{const d=new T.Mesh(K.dieGeo(),w.mat.die);d.castShadow=true;d.scale.setScalar(.92);d.position.y=.46;d.quaternion.setFromEuler(new T.Euler(0,.5,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(...K.UP[n])));return d};
+const mk={t0:()=>BZ.token(0),t1:()=>BZ.token(1),t2:()=>BZ.token(2),t3:()=>BZ.token(3),house:BZ.house,hotel:BZ.hotel,coin:()=>{const m=BZ.coin();m.position.y=.25;m.rotation.x=.9;return m}};for(let n=1;n<7;n++)mk['d'+n]=()=>die(n);
+function piece(k){G.clear();G.add(mk[k]());play();return snap(W,HH)}
+function shadow(k){G.clear();const m=mk[k]();m.material=Array.isArray(m.material)?m.material.map(()=>new T.MeshBasicMaterial({colorWrite:false,depthWrite:false})):new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});G.add(m);catcher.visible=true;play();const u=snap(W,HH);catcher.visible=false;return u}
+function pts(){play();cam.aspect=1;cam.updateProjectionMatrix();const f=(x,y,z)=>{const p=V(x,y,z).project(cam);return[(p.x+1)/2*W,(1-p.y)/2*HH]};return{o:f(0,0,0),x:f(1,0,0),a:f(1,0,4),b:f(1,0,-4),up:f(0,1,0),c:[f(-4.8,0,4.8),f(4.8,0,-4.8),f(0,1.8,-3.5)]}}
+document.fonts.load('700 40px B2').then(()=>{bd=BZ.board(w);bd.visible=false;sc.add(bd);window.ok=1})</script>

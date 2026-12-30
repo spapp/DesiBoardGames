@@ -1,0 +1,20 @@
+*.class
+*.log
+*.pyc
+.DS_Store
+.idea/
+*.iml
+.dart_tool/
+.flutter-plugins-dependencies
+/build/
+/coverage/
+/.backup/
+/tmp/
+/test/shots/
+# Never commit signing keys or secrets
+*.jks
+*.keystore
+key.properties
+.env
+android/.gradle/
+android/local.properties

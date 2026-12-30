@@ -1,0 +1,47 @@
+<meta charset="utf-8"><body style="margin:0"><style>@font-face{font-family:B2;src:url(b2.ttf)}</style><canvas id=c></canvas><script src=three.min.js></script><script src=room3d.js></script><script src=chess3d.js></script><script src=business3d.js></script><script src=carrom3d.js></script><script>
+const w=new DBG3.World(c,()=>{});w.dead=1;const {T,V}=K,sc=w.sc,R=w.R;w.frame=()=>{};
+sc.fog=null;sc.background=null;w.bk.forEach(b=>b.visible=false);w.pg.visible=false;w.pet.visible=false;R.setClearColor(0,0);
+const cam=new T.PerspectiveCamera(33,1,1,220);
+const only=o=>{w.stages.forEach(s=>s.g.visible=s===o);w.fl.visible=false};
+function snap(W,H){R.setPixelRatio(1);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();R.render(sc,cam);return c.toDataURL('image/png')}
+// chess takes the stage that Aadu Puli Attam had
+{const s=w.stages[2];s.bd.clear();s.dc.clear();const b=CH.board(w);b.position.y=.42;b.scale.setScalar(1.19);s.bd.add(b);
+ 'r.bqk..r/pp...ppp/..n..n../..bpp.../....P.../..PP.N../PP..BPPP/RNBQ.RK.'.split('/').forEach((q,z)=>[...q].forEach((h,x)=>{if(h=='.')return;const m=CH.mesh(h.toLowerCase(),+(h==h.toLowerCase()));m.position.set((x-3.5)*1.19,.42,(z-3.5)*1.19);m.scale.multiplyScalar(1.2);s.dc.add(m)}))}
+// Business shares that stage; only one of the two shows
+let biz=null;function makeBiz(){const s=w.stages[2];biz={ch:[...s.bd.children,...s.dc.children],bz:[]};const b=BZ.board(w);b.position.y=.42;b.scale.setScalar(.78);s.bd.add(b);biz.bz.push(b);
+ const put=(o,x,z,k=1)=>{o.position.set(x*.78,.42,z*.78);o.scale.multiplyScalar(.82*k);s.dc.add(o);biz.bz.push(o);return o};
+ put(BZ.token(0),-4.8,6,2.1);put(BZ.token(1),4.7,1.9,2.1);put(BZ.token(2),1.4,-5.8,2.1);put(BZ.token(3),-4.7,-3,2.1);
+ for(const[x,z,h]of[[1.5,5.2,0],[3.5,5.2,1],[-1.5,-5.2,1],[-2.5,-5.2,0],[-4.2,3,1],[4.2,-1.9,0],[4.2,-4.4,1]])put(h?BZ.hotel():BZ.house(),x,z,2);
+ for(const[x,z,n,y]of[[-.9,1.1,5,.4],[1.1,.4,3,.9]]){const d=put(new T.Mesh(K.dieGeo(),w.mat.die),x,z,1.75);d.castShadow=true;d.position.y=.42+.77;d.quaternion.setFromEuler(new T.Euler(0,y,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(...K.UP[n])))}
+ for(let i=0;i<9;i++){const c=put(BZ.coin(),2.3+(i%3)*.5,-1.9+(i>5?.4:0),2);c.position.y=.45+Math.floor(i/3)*.1}}
+// and carrom, in the middle of a match
+let car=null;function makeCar(){const s=w.stages[2];car=[];const k=.77,b=CR.board(w);b.position.y=.62;b.scale.setScalar(k);s.bd.add(b);car.push(b);const put=(o,x,z,q=1.45)=>{o.position.set(x*CR.U*k,.62,z*CR.U*k);o.scale.setScalar(k*q);s.dc.add(o);car.push(o)};
+ for(const[c,x,z]of[['w',-3,-3],['b',2.5,-5],['w',6,1],['b',-6,3.5],['q',1,3],['w',-1,9],['b',9,8],['w',-13,-10],['b',14,-12],['w',19,4],['b',-20,6],['w',-9,16],['b',5,-19],['w',27,-26],['b',-27,-20]])put(CR.coin(c),x*1.05,z*1.05);put(CR.striker(w),8,25.25)}
+function which(b){biz.ch.forEach(o=>o.visible=!b);biz.bz.forEach(o=>o.visible=b===true||b==1);if(car)car.forEach(o=>o.visible=b===2)}
+function cam1(){cam.fov=22;cam.position.set(0,39.5,42);cam.lookAt(0,-.5,.5);cam.updateMatrixWorld()}
+R.toneMappingExposure=1.12;
+w.stages.forEach((s,i)=>{if(i==2){s.bd.scale.set(1.1,1,1.1);s.dc.scale.set(1.1,1.1,1.1);s.dc.position.y=-.042;return}const tg=K.tigerGeo(),gt=K.goatGeo();s.bd.scale.set(1.1,1,1.1);let g=0;s.dc.children.forEach(o=>{o.position.x*=1.1;o.position.z*=1.1;const q=o.geometry;if(q===tg)o.scale.multiplyScalar(1.75);else if(q===gt)o.scale.multiplyScalar(1.5);else if(i==0&&q!==K.dieGeo())o.scale.multiplyScalar(1.3);else if(i==1)o.scale.multiplyScalar(1.55);else if(i==3&&q!==K.cowGeo())o.scale.multiplyScalar(1.6);else if(i==3){o.scale.multiplyScalar(1.45);o.position.x*=1.3}});
+ s.bd.traverse(o=>{if(o.isMesh&&o.material.map&&o.material.color&&o.geometry.type=='PlaneGeometry'){const k=[1.12,1.18,1.75,1.5][i];o.material.color.setRGB(k,k,k);o.material.envMapIntensity=.35}
+  if(o.isMesh&&o.material.isMeshLambertMaterial){const q=o.geometry.attributes.position;const n=[];for(let t=0;t<q.count;t++)n.push(0,1,0);o.geometry.setAttribute('normal',new T.Float32BufferAttribute(n,3));o.material=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})}})});
+function pose(i){const s=w.stages[i];only(s);s.g.position.set(0,0,0);s.g.rotation.y=0;s.spin.rotation.y=[.22,.22,.16,.2][i];s.fl.forEach(o=>o.visible=false);s.dc.visible=true;s.lm.forEach((l,j)=>{l.visible=true;l.userData.s.visible=false;l.scale.setScalar(1.15);const q=(j+.5)*Math.PI/3;l.position.set(Math.cos(q)*8.3,-2.2,Math.sin(q)*8.3)});return s}
+function stage(i,W,H){const s=pose(i);cam1();return snap(W,H)}
+function icon(i,W){const s=pose(i);s.lm.forEach(l=>l.visible=false);const hid=[];s.spin.children.forEach(o=>{if(o!==s.bd&&o!==s.dc&&o.visible){hid.push(o);o.visible=false}});const dz=s.dc.children.filter(o=>o.position.z>5.9);dz.forEach(o=>o.visible=false);cam.fov=16;cam.position.set(0,44,36);cam.lookAt(0,.2,.1);cam.updateMatrixWorld();const u=snap(W,W);hid.concat(dz).forEach(o=>o.visible=true);return u}
+function lamps(){return w.stages[0].lm.map(l=>{const p=l.position.clone().add(V(0,.75,0)).project(cam);return[(p.x+1)/2,(1-p.y)/2]})}
+function floor(W,H){const s=w.stages[0];only(s);w.fl.visible=true;w.fl.position.set(0,-2.2,0);s.lm.forEach(l=>l.visible=false);s.dc.visible=false;const keep=[];s.g.traverse(o=>{if(o.material){keep.push([o,o.visible]);}});
+ const inv=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});const m=[];s.g.traverse(o=>{if(o.isMesh){m.push([o,o.material]);o.material=inv}});cam1();const u=snap(W,H);m.forEach(([o,k])=>o.material=k);w.fl.visible=false;s.dc.visible=true;return u}
+const solo=new T.Group();sc.add(solo);
+function one(kind,W,rot,z=9){only(null);solo.clear();const m={die:()=>new T.Mesh(K.dieGeo(),w.mat.die),cow:()=>new T.Mesh(K.cowGeo(),w.mat.gloss),tiger:()=>new T.Mesh(K.tigerGeo(),w.mat.soft),peg:()=>new T.Mesh(K.pegGeo(0),w.mat.gloss)}[kind]();const g=new T.Group();g.add(m);if(kind=='tiger')m.position.y=-.6;if(kind=='peg')m.position.y=-.6;
+ const ax=V(...(kind=='die'?[.55,.8,.25]:[.7,.5,.5])).normalize();if(kind=='die'||kind=='cow'){m.quaternion.setFromEuler(new T.Euler(.5,.4,.2));g.quaternion.setFromAxisAngle(ax,rot)}else g.rotation.set(kind=='tiger'?.05:.35,rot,0);
+ g.position.set(0,40,0);solo.add(g);cam.fov=14;cam.position.set(0,42.6,z);cam.lookAt(0,40,0);w.warm.visible=false;const u=snap(W,W);w.warm.visible=true;return u}
+function group(){only(null);solo.clear();const g=new T.Group();g.add_=(o,p,s,r=[0,0,0])=>{o.castShadow=o.receiveShadow=true;o.position.set(...p);o.scale.setScalar(s);o.rotation.set(...r);g.add(o);return o};solo.add(g);return g}
+const die=(g,p,s,n,y)=>{const d=g.add_(new T.Mesh(K.dieGeo(),w.mat.die),p,s);d.quaternion.setFromEuler(new T.Euler(0,y,0)).multiply(new T.Quaternion().setFromEuler(new T.Euler(...K.UP[n])))};
+function mark(W){const g=group(),M=(q,m)=>new T.Mesh(q,m);
+ g.add_(M(K.lathe([[0,0],[2,.02],[2.35,.12],[2.6,.42],[2.68,.44],[2.62,.32],[2.42,.02],[2.1,-.1],[0,-.1]],96),w.mat.brass),[0,0,0],1);
+ for(const r of[1.9,1.2])g.add_(M(new T.TorusGeometry(r,.03,8,72),w.mat.brass),[0,.04,0],1,[Math.PI/2,0,0]);
+ g.add_(CH.mesh('n',0),[-.25,.05,-.35],2.35,[0,-.15,0]);g.add_(CH.mesh('q',1),[1.25,.05,-.75],1.5);
+ g.add_(M(K.pegGeo(0),w.mat.gloss),[-1.62,.05,.5],1.15);die(g,[.62,.6,1.15],1.02,6,.5);
+ g.add_(M(K.cowGeo(),w.mat.gloss),[1.75,.28,.75],.75,[Math.PI,.8,0]);
+ cam.fov=16;cam.position.set(0,9.5,20);cam.lookAt(0,.95,0);const u=snap(W,W);solo.clear();return u}
+function hero(W){const g=group();g.add_(CH.mesh('n',0),[-.12,-1.55,0],2.75,[0,-.22,0]);die(g,[1.18,-.72,1.25],1.25,6,.55);g.add_(new T.Mesh(K.pegGeo(1),w.mat.gloss),[-1.42,-1.4,.75],1.35);
+ cam.fov=16;cam.position.set(0,4.6,20);cam.lookAt(0,.05,0);const u=snap(W,W);solo.clear();return u}
+document.fonts.load('700 40px B2').then(()=>{makeBiz();makeCar();which(false);window.ok=1})</script>
